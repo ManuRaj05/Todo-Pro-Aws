@@ -183,26 +183,4 @@ A successful result confirms that the instance is reachable, the security group 
 - Moving deployment artifacts securely with SCP and publishing them from Nginx's document root.
 - Diagnosing common network, file-permission, path, and web-root issues.
 
-## Scope and honest description
 
-This was a **manual EC2 deployment**, not an automated infrastructure deployment. AWS resources were created and configured through the AWS Management Console, and server setup and file publishing were performed through SSH commands. No Terraform, CloudFormation, Ansible, CI/CD pipeline, backend API, database, HTTPS certificate, or custom domain was part of this deployment.
-
-## Portfolio-ready summary
-
-> Built and manually deployed a React 19 and Vite frontend to AWS EC2 running Amazon Linux 2023. Configured public access using an EC2 security group, installed and enabled Nginx, built production assets locally, transferred them over SSH with SCP, and published them from Nginx's document root. Troubleshot SSH network rules, private-key permissions, remote directory paths, and Vite asset base paths. The project demonstrates a manual cloud deployment; it does not use Terraform or other infrastructure-as-code tooling.
-
-## Suggested resume bullets
-
-- Manually deployed a React/Vite single-page application to an AWS EC2 `t3.micro` instance running Amazon Linux 2023, serving the production build with Nginx.
-- Configured EC2 security-group access for public HTTP traffic and administrator-only SSH; used SSH key authentication and SCP to transfer deployment artifacts.
-- Diagnosed and resolved connectivity, SSH key-permission, remote-path, and static-asset base-path issues during deployment.
-
-## Interview discussion points
-
-- **Why build before deployment?** Vite bundles and optimizes the frontend into static files that a web server can serve efficiently; the EC2 host does not need to run the Vite development server.
-- **What does Nginx do here?** It accepts HTTP requests and returns the built HTML, JavaScript, CSS, and static assets from its document root.
-- **Why use a security group?** It controls inbound network traffic to the EC2 instance. SSH was restricted to a single administrator IP, while HTTP was opened for public visitors.
-- **Why `chmod 400`?** SSH refuses to use a private key that is readable by other users; this gives the owner read access only.
-- **What does a public subnet mean in this setup?** The subnet's route table had a default route to an Internet Gateway, and the EC2 instance had a public IPv4 address. The security group also had to allow the required traffic.
-- **Is the application state shared across users?** No. Tasks are stored in browser `localStorage`, so they are local to the browser/device; this deployment has no backend database.
-- **Was this Infrastructure as Code?** No. The EC2 and network configuration was done manually in the AWS console, and the server was configured through SSH. Terraform was not used.
